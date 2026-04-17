@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply bg-ink-950 text-ink-100 font-sans antialiased;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a3447;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3b4860;
+}
+
+/* form elements */
+input, select, textarea, button {
+  font: inherit;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+}
+.btn-primary { @apply btn bg-accent text-white hover:bg-accent-hover; }
+.btn-secondary { @apply btn bg-ink-700 text-ink-100 hover:bg-ink-600 border border-ink-600; }
+.btn-ghost { @apply btn text-ink-200 hover:bg-ink-800; }
+.btn-danger { @apply btn bg-red-600/80 text-white hover:bg-red-600; }
+
+.input {
+  @apply w-full rounded-md bg-ink-900 border border-ink-700 px-3 py-1.5 text-sm text-ink-100 placeholder:text-ink-400 focus:outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/30;
+}
+
+.label {
+  @apply text-xs font-medium text-ink-300 uppercase tracking-wide;
+}
+
+.panel {
+  @apply bg-ink-900 border border-ink-700 rounded-lg;
+}
+
+.tag {
+  @apply inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider;
+}
+.tag-string { @apply bg-emerald-500/15 text-emerald-300; }
+.tag-list   { @apply bg-blue-500/15 text-blue-300; }
+.tag-hash   { @apply bg-purple-500/15 text-purple-300; }
+.tag-set    { @apply bg-amber-500/15 text-amber-300; }
+.tag-zset   { @apply bg-pink-500/15 text-pink-300; }
+.tag-stream { @apply bg-cyan-500/15 text-cyan-300; }
+.tag-none   { @apply bg-ink-700 text-ink-300; }
